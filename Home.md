@@ -1,3 +1,14 @@
+
+# JUST
+
+[Casey's `just` utility](https://github.com/casey/just) is such a useful tool; but, it has one thing that bothered me - the inability to inherently include recipes from other files.  For those of us who work on many projects in parallel the ability to share recipes (effective code reuse / modularization) is an important feature.  Its advantages are:
+
+* provides for smaller more easily maintained files
+* more cohesive file content
+* shared recipes between projects
+
+Allowing this flexibility also opens up some use cases which are not currently supported by the `just` utility.  That is why I created the `justprep` program.
+
 # justprep ...
 
 ... is a ore-processor to the `just` command/task runner.  It provides the ability to include other `just` file content into your main `just` file using a set of keywords that you define.  It also adds a short-hand way of specifying modules that are accessible from your main `just` file.
@@ -100,3 +111,4 @@ help: list
 </pre>
 
 You may have noticed the backup/restore recipes.  I do not always keep my `just` files in the repository.  Sometimes I treat them like my engineering note files.  BUT I always want to have backups of the `just` files and the notes files available just in case I mess stuff up.  Of course it would be much easier to just commit them to the `git` repo but sometimes its nice to have a competitive advantage that is not shared with the rabble.
+
