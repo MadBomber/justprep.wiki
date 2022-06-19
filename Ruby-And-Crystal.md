@@ -8,4 +8,4 @@ These *.crb files contain source that is both executable in Ruby and compilable 
 
 ## Ruby Modifications for Crystal Compatibility
 
-The file `.../lib/justprep/crystal_methods.rb` isolates the duck typing I did to alias Ruby methos to the method names used by Crystal's libraries.
+The Ruby file [crystal_methods.rb](https://github.com/MadBomber/justprep/blob/main/ruby/lib/justprep/crystal_methods.rb) isolates the duck typing I did to alias Ruby methos to the method names used by Crystal's libraries.
