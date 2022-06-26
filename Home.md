@@ -53,6 +53,8 @@ The simpliest way on a MacOS platform is to use `brew`
 
 `brew install justprep`
 
+FIXME: The brew formula only installs v1.0.2 not the latest.  Bummer!
+
 Or you could download the latest release.  See the [Precompiled Binaries] section below.
 
 #### Compile Crystal Implementation from Source
