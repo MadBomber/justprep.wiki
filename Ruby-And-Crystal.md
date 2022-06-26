@@ -8,4 +8,8 @@ These *.crb files contain source that is both executable in Ruby and compilable 
 
 ## Ruby Modifications for Crystal Compatibility
 
-The Ruby file [crystal_methods.rb](https://github.com/MadBomber/justprep/blob/main/ruby/lib/justprep/crystal_methods.rb) isolates the duck typing I did to alias Ruby methos to the method names used by Crystal's libraries.
+The Ruby file [crystal_methods.rb](https://github.com/MadBomber/justprep/blob/main/ruby/lib/justprep/crystal_methods.rb) isolates the duck typing I did to alias Ruby methos to the method names used by Crystal's libraries.  Its not a complete set.  I only implemented what I need for `justprep`.
+
+I've started a project with `synvert` to add snippets for doing Ruby to Crystal conversions.  There is also at least one Ruby gem that is not too old that attempts to rewrite Ruby source code to be Crystal compilable ... I just can't think of its name right now.
+
+TODO: get the name of that Ruby2Crystal gem and put it here.
