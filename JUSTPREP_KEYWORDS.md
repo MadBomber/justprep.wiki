@@ -9,5 +9,5 @@ The `JUSTPREP_KEYWORDS` system environment variable allows you to specify the in
 
 The value of JUSTPREP_KEYWORDS is a string.  If you are using more than one keyword, use a space character to separate the keywords.
 
-_*DO NOT*_ have the same value in JUSTPREP_KEYWORDS as you do in [JUSTPREP_MODULE_KEYWORD] otherwise there will be trouble.
+_*DO NOT*_ have the same value in JUSTPREP_KEYWORDS as you do in [[JUSTPREP_MODULE_KEYWORD]] otherwise there will be trouble.
 
