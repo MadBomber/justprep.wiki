@@ -159,7 +159,7 @@ help: list
 
 # Show private recipies
 @_show_private:     # Show private recipies
-  grep "^[@]_" {{justfile()}}
+  grep -B 1 "^[@]_" {{justfile()}}
 
 # Show the differents between this justfile and is last backup
 @_just_diff_my_backup:
