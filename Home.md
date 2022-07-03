@@ -1,26 +1,12 @@
-
-# JUST
-
-A big THANK YOU to [Casey](https://github.com/casey) for his `just` command line tool.  Its streamlined lots of my development workflow across many different projects.
-
-I'd also like to acknowledge the work that [Greg](https://github.com/lutostag) did in `just` that allowed duplicate recipes.  Greg also architected the Github Workflow for `justprep` and created the `brew` formula for easy installation of the Crystal implementation.  THANK YOU Greg!
-
-[Casey's `just` utility](https://github.com/casey/just) is such a useful tool; but, it has one thing that bothered me - the inability to inherently include recipes from other files.  For those of us who work on many projects in parallel the ability to share recipes (effective code reuse / modularization) is an important feature.  Its advantages are:
-
-* provides for smaller more easily maintained files
-* more cohesive file content
-* shared recipes between projects
-
-Allowing this flexibility also opens up some use cases which are not currently supported by the `just` utility.  That is why I created the `justprep` program.
-
 # justprep ...
 
-... is a ore-processor to the `just` command/task runner.  It provides the ability to include other `just` file content into your main `just` file using a set of keywords that you define.  It also adds a short-hand way of specifying modules that are accessible from your main `just` file.
+... is a ore-processor to the CLI task runners such as [[JUST]].  It provides the ability to include other task definition file's content into your main task file using a set of keywords that you define.  It also adds a short-hand way of specifying modules that are accessible from your main task file.
 
 ## Configuration
 
 `justprep` is configured using [[System Environment Variables]]
 
+- [[JUSTPREP_FOR]] identifies the task runner to be targeted.
 - [[JUSTPREP_KEYWORDS]] specifies the inclusionary keywords that you want to use.
 - [[JUSTPREP_MODULE_KEYWORD]] also allows you to specify the keyword that defines a module
 - [[JUSTPREP_FILENAME_IN]] defines the basename of files to look for that contain `justprep` keywords.
@@ -51,9 +37,7 @@ Quick aside.  For CPU intensive tasks, the compiled Crystal versions of some of 
 
 The simpliest way on a MacOS platform is to use `brew`
 
-`brew install justprep`
-
-FIXME: The brew formula only installs v1.0.2 not the latest.  Bummer!
+`brew install --build-form-source MadBomber/tap/justprep`
 
 Or you could download the latest release.  See the [Precompiled Binaries] section below.
 
@@ -61,7 +45,7 @@ Or you could download the latest release.  See the [Precompiled Binaries] sectio
 
 Clone or fork the repository and compile.
 
-Easiest way to compile the Crystal implementation is using the `just` utility.  You do have `just` installed right?
+Easiest way to compile the Crystal implementation is using the [[JUST]] utility.  You do have `just` installed right?
 
 From the repository root (RR) directory do:
 
@@ -74,13 +58,13 @@ cd crystal
 just build
 ```
 
-Other useful recipes are available in the `justfile` supplied with the repository.  To see a list of those recipes just(sic) do:
+Other useful tasks are available in the `justfile` supplied with the repository.  To see a list of those recipes just(sic) do:
 
 `just`
 
 #### Precompiled Binaries
 
-Binary releases are available at https://github.com/MadBomber/justprep/releases/latest they are currently compiled for macos and linux (on the x86_64 architecture).
+[Binary releases](https://github.com/MadBomber/justprep/releases/latest) are available.  They are currently compiled for macos and linux (on the x86_64 architecture.)
 
 You should be able to download the binaries and use them directly.
 
@@ -93,11 +77,11 @@ $ mv justprep-* ~/.bin/justprep # or other appropriate directory
 
 ## Useful Shell Alias
 
-I use the `bash` shell where I have `jj` defined as a command executes `justprep` and then `just` like this:
+I use the `bash` shell and [[JUST]].  I have a bash `jj` defined as a command executes `justprep` and then `just` like this:
 
-<pre>
-alias jj='/usr/local/bin/justprep && just --no-dotenv'
-</pre>
+```bash
+alias jj='justprep && just --no-dotenv'
+```
 
 I use the program `direnv` which defines environment variables via a `.envrc` file whenever I `cd` into a directory.  That is why I use the "--no-dotenv" option for the `just` program.
 
