@@ -16,6 +16,6 @@ include footer.md
 
 The current version of `justprep` (1.2.3) does not have sufficient flexibility to make this a real labor saving function but maybe it could.
 
-Lets same that we make [[JUSTPREP_FILENAME_IN]] a directory rather than a file.  Same thing for [[JUSTPREP_FILENAME_OUT]] as a directory.  The when `justprep` is run it looks at every file in the input directory for those [[JUSTPREP_KEYWORDS]] when found it does the inclusion process and puts the resulting file with the same filename into the JUSTPREP_FILENAME_OUT directory.
+What if we make [[JUSTPREP_FILENAME_IN]] a directory rather than a file.  Same thing for [[JUSTPREP_FILENAME_OUT]] as a directory.  Then when `justprep` is run it looks at every file in the input directory for those [[JUSTPREP_KEYWORDS]] when found it does the inclusion process and puts the resulting file with the same filename into the JUSTPREP_FILENAME_OUT directory.
 
 That capability does not currently exists but maybe it would be useful.
