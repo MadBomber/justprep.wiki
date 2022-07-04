@@ -2,6 +2,7 @@
 
 | variable name | default value |
 | ------------- | ------------- |
+| [[JUSTPREP_FOR]] | 'just' |
 | [[JUSTPREP_FILENAME_IN]] | 'main.just' |
 | [[JUSTPREP_FILENAME_OUT]] | 'justfile' |
 | [[JUSTPREP_KEYWORDS]] | 'import include require with' |
