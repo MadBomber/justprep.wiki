@@ -1,6 +1,6 @@
 # justprep ...
 
-... is a ore-processor to the CLI task runners such as [[JUST]].  It provides the ability to include other task definition file's content into your main task file using a set of keywords that you define.  It also adds a short-hand way of specifying modules that are accessible from your main task file.
+... is a ore-processor to CLI task runners such as [[JUST]].  It provides the ability to include other task definition file's content into your main task file invoked by a set of keyword directives that you define.  It also adds a short-hand way of specifying modules that are accessible from your main task file.  The [[module]] provides the concept of a sub-task.
 
 ## Configuration
 
@@ -22,7 +22,7 @@ Why two implementations?  Is there a performance difference?  I can't tell if th
 
 The reason there are two implementation are 1) I'm researching automatic conversion of Ruby source code into compilable Crystal code; and 2) some organizations which use `just` are not (shutter) using Ruby.  [Did I really call them dinosaurs?](https://www.youtube.com/watch?v=MafncIr9SSg)
 
-Quick aside.  For CPU intensive tasks, the compiled Crystal versions of some of my simple Ruby projects is over 30 times faster than thier Ruby prototypes.
+Quick aside.  For CPU intensive tasks, the compiled Crystal versions of some of my simple Ruby projects is over 30 times faster than their Ruby prototypes.
 
 ### As a Ruby Gem
 
@@ -35,9 +35,9 @@ Quick aside.  For CPU intensive tasks, the compiled Crystal versions of some of 
 
 #### MacOS
 
-The simpliest way on a MacOS platform is to use `brew`
+The simplest way on a MacOS platform is to use `brew`
 
-`brew install --build-form-source MadBomber/tap/justprep`
+`brew install --build-from-source MadBomber/tap/justprep`
 
 Or you could download the latest release.  See the [Precompiled Binaries] section below.
 
@@ -49,7 +49,9 @@ Easiest way to compile the Crystal implementation is using the [[JUST]] utility.
 
 From the repository root (RR) directory do:
 
-`just` build
+```bash
+just build
+```
 
 This will build both the Ruby gem implementation and the Crystal implementation.  If you only want to build the Crystal version do:
 
@@ -77,7 +79,7 @@ $ mv justprep-* ~/.bin/justprep # or other appropriate directory
 
 ## Useful Shell Alias
 
-I use the `bash` shell and [[JUST]].  I have a bash `jj` defined as a command executes `justprep` and then `just` like this:
+I use the `bash` shell and [[JUST]].  I have a bash alise `jj` defined.  It executes `justprep` and then `just` like this:
 
 ```bash
 alias jj='justprep && just --no-dotenv'
@@ -93,24 +95,32 @@ I have a common `just` file that I include into all of my project specific `just
 
 In my project `just` files I do this as the first "executable" line:
 
-<pre>
+```bash
 include ~/.justfile
-</pre>
+```
 
-My ~/.justfile looks something like this ...
+My `~/.justfile` looks something like this ...
 
-<pre>
+BTW before I forget, sometimes in my examples of things I will use a Ruby or shell script in the task definitions.  These can usually be found in my [scripts repo](https://github.com/MadBomber/scripts).
+
+```bash
 # ~/.justfile
 # brew install just
-# gem install justprep OR brew install justprep for the Crystal version
-# alias jj='justprep && just'
+# gem install justprep OR 
+# brew install --build-from-source MadBomber/tap/justprep 
+# for the Crystal version
+#
+# alias jj='justprep && just --no-dotenv'
 #
 # See: https://cheatography.com/linux-china/cheat-sheets/justfile/
 #
 
+# These are high-level directives to the just CLI tool
 set positional-arguments    := true
 set allow-duplicate-recipes := true
 set dotenv-load             := false
+
+# my common variables
 
 pwd         := env_var('PWD')
 
@@ -143,11 +153,18 @@ help: list
 #################################################
 ## Private recipies
 
-# Show private recipies
-@_show_private:     # Show private recipies
+# Show private recipes (aka tasks or commands)
+@_show_private:
   grep -B 1 "^[@]_" {{justfile()}}
 
-# Show the differents between this justfile and is last backup
+##
+# sometimes (often?) I do not include the project's
+# justfiles in its git repo.  That means I need some
+# easy way to backup and restore.  On top of Time Machine
+# and my NAS.  Paranoid?  Yes!
+##
+
+# Show the differences between this justfile and its last backup
 @_just_diff_my_backup:
   @diff {{me}} {{my_backup}}
 
@@ -161,7 +178,4 @@ help: list
 # Edit the $JUSTPREP_FILENAME_IN file
 @_just_edit_me:
   $EDITOR {{me}}
-</pre>
-
-You may have noticed the backup/restore recipes.  I do not always keep my `just` files in the repository.  Sometimes I treat them like my engineering note files.  BUT I always want to have backups of the `just` files and the notes files available just in case I mess stuff up.  Of course it would be much easier to just commit them to the `git` repo but sometimes its nice to have a competitive advantage that is not shared with the rabble.
-
+```
