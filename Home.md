@@ -2,6 +2,8 @@
 
 ... is a ore-processor to CLI task runners such as [[JUST]].  It provides the ability to include other task definition file's content into your main task file invoked by a set of keyword directives that you define.  It also adds a short-hand way of specifying modules that are accessible from your main task file.  The [[module]] provides the concept of a sub-task.
 
+TL;DR [[examples]]
+
 ## Configuration
 
 `justprep` is configured using [[System Environment Variables]]
@@ -76,8 +78,10 @@ $ chmod a+x justprep-*
 $ mv justprep-* ~/.bin/justprep # or other appropriate directory
 ```
 
-
 ## Useful Shell Alias
+
+#### jj ...
+... is not a Jet Plane.  You parents might get the reference.
 
 I use the `bash` shell and [[JUST]].  I have a bash alise `jj` defined.  It executes `justprep` and then `just` like this:
 
@@ -88,6 +92,23 @@ alias jj='justprep && just --no-dotenv'
 I use the program `direnv` which defines environment variables via a `.envrc` file whenever I `cd` into a directory.  That is why I use the "--no-dotenv" option for the `just` program.
 
 ... and yes.  I use the Crystal implementation of `justprep` rather than the Ruby gem implementation even though they are both the same.  See [[Ruby And Crystal]] for details on why there are two implementations.
+
+#### $RR and rr
+
+I use the CLI tool `direnv` (brew install direnv) extensively to establish the system environment within my different projects.  By convention I have established that $RR is always the current repository's root.  That is always set in a `.envrc` file.  Here is what the top of a `.envrc` file typically looks like in one of my projects:
+
+```bash
+# <project_name>/.envrc
+
+export RR=`pwd`
+export JUSTPREP_FOR=just
+```
+
+I use the alias `rr` to always `cd` me to the repository root.
+
+```bash
+alias rr='cd $RR'
+```
 
 ## Check out the Examples
 
