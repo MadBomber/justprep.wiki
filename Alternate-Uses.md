@@ -1,6 +1,6 @@
 # Alternate Uses
 
-`justprep` is basically a brain-dead `m4` and I don't mean Apple Silicon but I am looking forward to Apple's `M5` SOC to see how close they come to the Star Trek version.
+`justprep` is basically a brain-dead [m4](https://www.gnu.org/software/m4/) and I don't mean Apple Silicon but I am looking forward to Apple's `M5` SOC to see how close they come to the [Star Trek version](https://www.imdb.com/title/tt0708481/).
 
 If you ignore the "module" processing of the fake module convention, then what `justprep` is basically a single-level text file includer.  It has header and footer lines to mark the veginning and ending of where the inserted text went, but, if I were to implement some command line options to turn those off, you could use `justprep` on any kind of text file.
 
