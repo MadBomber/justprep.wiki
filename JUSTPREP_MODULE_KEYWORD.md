@@ -21,7 +21,7 @@ This capability may be helpful if you find that your [[JUSTPREP_FILENAME_OUT]] a
 * production.just
 * staging.just
 * integration.just
-* qa.just
+* QA.just
 
 So now you can do `jj qa deploy` and `jj production deploy` etc.
 

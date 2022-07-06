@@ -70,7 +70,7 @@ Other useful tasks are available in the `justfile` supplied with the repository.
 
 #### Precompiled Binaries
 
-[Binary releases](https://github.com/MadBomber/justprep/releases/latest) are available.  They are currently compiled for macos and linux (on the x86_64 architecture.)
+[Binary releases](https://github.com/MadBomber/justprep/releases/latest) are available.  They are currently compiled for MacOS and Linux (on the x86_64 architecture.)
 
 You should be able to download the binaries and use them directly.
 
