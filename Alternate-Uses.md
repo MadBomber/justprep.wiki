@@ -4,7 +4,7 @@
 
 If you ignore the "module" processing of the fake module convention, then what `justprep` is basically a single-level text file includer.  It does not necessarily have to target a CLI task runner such as [[JUST]].  It might be useful for other workflows as well.
 
-In version 1.2.4 the --no-brag option/flag was added.  See [[No brag. just fact.]] for more details about this option.
+In version 1.2.4 the --no-brag option/flag was added.  See [[No brag, just fact.]] for more details about this option.
 
 Currently `justprep` supports the processing of one file at a time using the [[JUSTPREP_FILENAME_IN]] and [[JUSTPREP_FILENAME_OUT]] system environment variables to define the context.
 
