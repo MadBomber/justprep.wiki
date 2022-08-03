@@ -47,7 +47,20 @@ brew install --build-from-source justprep
 ```
 (brew _*help wanted*_ I've not been able to break the code on how to link the production of releases in the primary repo - this one - and the homebrew-justprep repo.  The Formula and github actions have eluded my understanding.)
 
-Or you could download the latest release.  See the [Precompiled Binaries] section below.
+#### Download a Binary Release
+
+
+[Binary releases](https://github.com/MadBomber/justprep/releases/latest) are available.  They are currently compiled for MacOS and Linux (on the x86_64 and arm64 architecture.)
+
+The binaries are archived using TAR
+
+Download the matching binary from https://github.com/MadBomber/justprep/releases/latest
+```bash
+tar xzvf justprep-*
+chmod +x justprep
+```
+Move the executable to a directory in your $PATH.
+`mv justprep /usr/local/bin`
 
 #### Compile Crystal Implementation from Source
 
@@ -72,19 +85,6 @@ Other useful tasks are available in the `justfile` supplied with the repository.
 
 `just`
 
-#### Precompiled Binaries
-
-[Binary releases](https://github.com/MadBomber/justprep/releases/latest) are available.  They are currently compiled for MacOS and Linux (on the x86_64 and arm64 architecture.)
-
-The binaries are archived using TAR
-
-Download the matching binary from https://github.com/MadBomber/justprep/releases/latest
-```bash
-tar xzvf justprep-*
-chmod +x justprep
-```
-Move the executable to a directory in your $PATH.
-`mv justprep /usr/local/bin`
 
 ## Useful Shell Alias
 
