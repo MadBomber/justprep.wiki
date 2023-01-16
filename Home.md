@@ -1,3 +1,11 @@
+# just as of v1.12 has includes!!!!
+
+Casey reports it as a quick and dirty implementation.  Justprep was created as a stopgap measure until such time as the ability to include common justfiles into other justfiles was made available as a feature.  Now that it is, justprep is consider no longer relevant.  It is for all intents and purposes feature complete.  With the focus shifting to the implementation embedded within the `just` tool I will no longer maintain this pre-processor implementation.
+
+-- Jan 16.  , 2023
+   Dewayne
+     o-*
+
 # justprep ...
 
 ... is a ore-processor to CLI task runners such as [[JUST]].  It provides the ability to include other task definition file's content into your main task file invoked by a set of keyword directives that you define.  It also adds a short-hand way of specifying modules that are accessible from your main task file.  The [[module]] provides the concept of a sub-task.
